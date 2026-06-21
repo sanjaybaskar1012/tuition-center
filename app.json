@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "EduSkills Academy",
+    "slug": "eduskills-academy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./src/assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./src/assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FBF7EE"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.eduskillsacademy.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/icon.png",
+        "backgroundColor": "#16285C"
+      },
+      "package": "com.eduskillsacademy.app"
+    },
+    "web": {
+      "favicon": "./src/assets/icon.png"
+    }
+  }
+}

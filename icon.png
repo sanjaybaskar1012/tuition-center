@@ -1,0 +1,63 @@
+// src/navigation/RootTabNavigator.js
+import React from "react";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { Ionicons } from "@expo/vector-icons";
+import HomeScreen from "../screens/HomeScreen";
+import ProgramsStackNavigator from "./ProgramsStackNavigator";
+import EnrollScreen from "../screens/EnrollScreen";
+import ContactScreen from "../screens/ContactScreen";
+import AboutScreen from "../screens/AboutScreen";
+import { tabScreenOptions } from "./navTheme";
+
+const Tab = createBottomTabNavigator();
+
+const ICONS = {
+  HomeTab: "home",
+  ProgramsTab: "book",
+  EnrollTab: "create",
+  ContactTab: "call",
+  AboutTab: "information-circle",
+};
+
+export default function RootTabNavigator() {
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        ...tabScreenOptions,
+        tabBarIcon: ({ color, size, focused }) => (
+          <Ionicons
+            name={focused ? ICONS[route.name] : `${ICONS[route.name]}-outline`}
+            size={size}
+            color={color}
+          />
+        ),
+      })}
+    >
+      <Tab.Screen
+        name="HomeTab"
+        component={HomeScreen}
+        options={{ title: "EduSkills Academy", tabBarLabel: "Home" }}
+      />
+      <Tab.Screen
+        name="ProgramsTab"
+        component={ProgramsStackNavigator}
+        options={{ headerShown: false, tabBarLabel: "Programs" }}
+      />
+      <Tab.Screen
+        name="EnrollTab"
+        component={EnrollScreen}
+        options={{ title: "Enroll", tabBarLabel: "Enroll" }}
+      />
+      <Tab.Screen
+        name="ContactTab"
+        component={ContactScreen}
+        options={{ title: "Contact Us", tabBarLabel: "Contact" }}
+      />
+      <Tab.Screen
+        name="AboutTab"
+        component={AboutScreen}
+        options={{ title: "About Us", tabBarLabel: "About" }}
+      />
+    </Tab.Navigator>
+  );
+}
